@@ -21,8 +21,8 @@ public class KvantumSvg : ITheme
 
 		string titleBar         = $"#{Scheme.Colors.BackgroundEdges}";
 		string gray             = $"#{Scheme.Colors.TextInactive}";
-		string lineEditInactive = $"#{Scheme.Colors.HighlightLow}";
-		string lineEditFocused  = $"#{Scheme.Colors.Highlight}";
+		string lineEditInactive = $"#{Scheme.Colors.Background}";
+		string lineEditFocused  = $"#{Scheme.Colors.HighlightLow}";
 
 		// UI Neutrals
 		string white    = $"#{Scheme.Colors.Background}";
