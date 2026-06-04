@@ -2,37 +2,39 @@ namespace Rikai.Colorschemes;
 
 public class Kcolorscheme : ITheme
 {
-	public string      FilePath { get; set; }
-	public ColorScheme Scheme   { get; set; }
+	public string FilePath { get; set; }
+	public ColorScheme Scheme { get; set; }
 
 	public Kcolorscheme(ColorScheme scheme)
 	{
-		FilePath = Path.Combine("Kcolorscheme", scheme.Name.ToLower(), "colors");
-		Scheme   = scheme;
+		FilePath = Path.Combine("Kcolorscheme", $"{scheme.Name}.colors");
+		Console.WriteLine(FilePath);
+		Scheme = scheme;
 	}
 
-	// for Kvantum's svg format
 	public override string ToString()
 	{
 		// Background Grayscale
-		const string White      = "255,255,255";
-		const string OffWhite   = "245,245,245";
-		const string LightGray  = "235,235,235";
-		const string Gray       = "120,120,120";
-		const string DarkGray   = "56,56,56";
-		const string TextNormal = "36,36,36";
+		string bg           = Scheme.Colors.Background.ToRgb();
+		string bgAlternate  = Scheme.Colors.Background.AdjustHsv(deltaV: -0.05).ToRgb();
+		string bgEdges      = Scheme.Colors.BackgroundEdges.ToRgb();
+		string bgOverlay    = Scheme.Colors.BackgroundOverlay.ToRgb();
+		string textFaded    = Scheme.Colors.TextFaded.ToRgb();
+		string textInactive = Scheme.Colors.TextInactive.ToRgb();
+		string text         = Scheme.Colors.Text.ToRgb();
+
+		// Accents & Functional Colors
+		string accent     = Scheme.Accent.Primary.ToRgb();   // Main focus/brand color
+		string accentAlt  = Scheme.Accent.Secondary.ToRgb(); // Lighter selection bg
+		string hoverBlue  = "255,0,255";
+		string activeBlue = "0,255,0";
+		string linkBlue   = "41,128,185";
 
 		// Window Manager Specific
 		const string WmActiveBlend   = "86,86,86";
 		const string WmActiveFg      = "66,66,66";
 		const string WmInactiveBlend = "102,102,102";
 
-		// Accents & Functional Colors
-		const string AccentBlue  = "49,91,239";  // Main focus/brand color
-		const string AccentLight = "74,124,239"; // Lighter selection bg
-		const string HoverBlue   = "83,143,255";
-		const string ActiveBlue  = "61,174,233";
-		const string LinkBlue    = "41,128,185";
 
 		// Status Colors
 		const string NegativeRed   = "218,68,83";
@@ -44,160 +46,158 @@ public class Kcolorscheme : ITheme
 		const string SelectionLink  = "253,188,75"; // Yellow text on selection
 		const string SelectionFgDim = "135,163,239";
 		const string TooltipBg      = "33,33,33";
-		const string TooltipBgAlt   = "43,43,43";
-		const string TooltipText    = "222,222,222";
-		
+
 		// --------------------------------------------------------------------------------
 		// 2. KCOLORSCHEME GENERATION
 		// --------------------------------------------------------------------------------
 		return $"""
-		        [ColorEffects:Disabled]
-		        Color={DarkGray}
-		        ColorAmount=0
-		        ColorEffect=0
-		        ContrastAmount=0.65
-		        ContrastEffect=1
-		        IntensityAmount=0.1
-		        IntensityEffect=2
+			[ColorEffects:Disabled]
+			Color={textInactive}
+			ColorAmount=0
+			ColorEffect=0
+			ContrastAmount=0.65
+			ContrastEffect=1
+			IntensityAmount=0.1
+			IntensityEffect=2
 
-		        [ColorEffects:TextInactive]
-		        ChangeSelectionColor=true
-		        Color=112,111,110
-		        ColorAmount=0.025
-		        ColorEffect=2
-		        ContrastAmount=0.1
-		        ContrastEffect=2
-		        Enable=false
-		        IntensityAmount=0
-		        IntensityEffect=0
+			[ColorEffects:Inactive]
+			ChangeSelectionColor=true
+			Color={textInactive}
+			ColorAmount=0.025
+			ColorEffect=2
+			ContrastAmount=0.1
+			ContrastEffect=2
+			Enable=false
+			IntensityAmount=0
+			IntensityEffect=0
 
-		        [Colors:Button]
-		        BackgroundAlternate={LightGray}
-		        BackgroundNormal={OffWhite}
-		        DecorationFocus={AccentBlue}
-		        DecorationHover={HoverBlue}
-		        ForegroundActive={ActiveBlue}
-		        ForegroundInactive={Gray}
-		        ForegroundLink={LinkBlue}
-		        ForegroundNegative={NegativeRed}
-		        ForegroundNeutral={NeutralOrange}
-		        ForegroundNormal={TextNormal}
-		        ForegroundPositive={PositiveGreen}
-		        ForegroundVisited={VisitedGray}
+			[Colors:Button]
+			BackgroundAlternate={bgAlternate}
+			BackgroundNormal={bgEdges}
+			DecorationFocus={accent}
+			DecorationHover={hoverBlue}
+			ForegroundActive={activeBlue}
+			ForegroundInactive={textFaded}
+			ForegroundLink={linkBlue}
+			ForegroundNegative={NegativeRed}
+			ForegroundNeutral={NeutralOrange}
+			ForegroundNormal={text}
+			ForegroundPositive={PositiveGreen}
+			ForegroundVisited={VisitedGray}
 
-		        [Colors:Complementary]
-		        BackgroundAlternate=238,238,238
-		        BackgroundNormal={White}
-		        DecorationFocus={AccentBlue}
-		        DecorationHover={HoverBlue}
-		        ForegroundActive={ActiveBlue}
-		        ForegroundInactive={Gray}
-		        ForegroundLink={LinkBlue}
-		        ForegroundNegative={NegativeRed}
-		        ForegroundNeutral={NeutralOrange}
-		        ForegroundNormal={TextNormal}
-		        ForegroundPositive={PositiveGreen}
-		        ForegroundVisited={VisitedGray}
+			[Colors:Selection]
+			BackgroundAlternate={accentAlt}
+			BackgroundNormal={accent}
+			DecorationFocus={bg}
+			DecorationHover={hoverBlue}
+			ForegroundActive=252,252,252
+			ForegroundInactive={SelectionFgDim}
+			ForegroundLink={SelectionLink}
+			ForegroundNegative={NegativeRed}
+			ForegroundNeutral={NeutralOrange}
+			ForegroundNormal={bg}
+			ForegroundPositive={PositiveGreen}
+			ForegroundVisited=127,160,239
 
-		        [Colors:Header]
-		        BackgroundAlternate=232,232,232
-		        BackgroundNormal=242,242,242
-		        DecorationFocus={AccentBlue}
-		        DecorationHover={HoverBlue}
-		        ForegroundActive={ActiveBlue}
-		        ForegroundInactive={Gray}
-		        ForegroundLink={LinkBlue}
-		        ForegroundNegative={NegativeRed}
-		        ForegroundNeutral={NeutralOrange}
-		        ForegroundNormal={TextNormal}
-		        ForegroundPositive={PositiveGreen}
-		        ForegroundVisited={VisitedGray}
+			[Colors:Complementary]
+			BackgroundAlternate={bgAlternate}
+			BackgroundNormal={bg}
+			DecorationFocus={accent}
+			DecorationHover={hoverBlue}
+			ForegroundActive={activeBlue}
+			ForegroundInactive={textFaded}
+			ForegroundLink={linkBlue}
+			ForegroundNegative={NegativeRed}
+			ForegroundNeutral={NeutralOrange}
+			ForegroundNormal={text}
+			ForegroundPositive={PositiveGreen}
+			ForegroundVisited={VisitedGray}
 
-		        [Colors:Header][TextInactive]
-		        BackgroundAlternate=232,232,232
-		        BackgroundNormal=242,242,242
-		        DecorationFocus={AccentBlue},150
-		        DecorationHover={HoverBlue}
-		        ForegroundActive={ActiveBlue},150
-		        ForegroundInactive={Gray},150
-		        ForegroundLink={LinkBlue}
-		        ForegroundNegative={NegativeRed}
-		        ForegroundNeutral={NeutralOrange}
-		        ForegroundNormal={TextNormal},150
-		        ForegroundPositive={PositiveGreen}
-		        ForegroundVisited={VisitedGray}
+			[Colors:Tooltip]
+			BackgroundAlternate={bgAlternate}
+			BackgroundNormal={bg}
+			DecorationFocus={accent}
+			DecorationHover={hoverBlue}
+			ForegroundActive={activeBlue}
+			ForegroundInactive={textFaded}
+			ForegroundLink={linkBlue}
+			ForegroundNegative={NegativeRed}
+			ForegroundNeutral={NeutralOrange}
+			ForegroundNormal={text}
+			ForegroundPositive={PositiveGreen}
+			ForegroundVisited={VisitedGray}
 
-		        [Colors:Selection]
-		        BackgroundAlternate={AccentLight}
-		        BackgroundNormal={AccentBlue}
-		        DecorationFocus={White}
-		        DecorationHover={HoverBlue}
-		        ForegroundActive=252,252,252
-		        ForegroundInactive={SelectionFgDim}
-		        ForegroundLink={SelectionLink}
-		        ForegroundNegative={NegativeRed}
-		        ForegroundNeutral={NeutralOrange}
-		        ForegroundNormal={White}
-		        ForegroundPositive={PositiveGreen}
-		        ForegroundVisited=127,160,239
+			[Colors:View]
+			BackgroundAlternate={bgAlternate}
+			BackgroundNormal={bg}
+			DecorationFocus={accent}
+			DecorationHover={hoverBlue}
+			ForegroundActive={accent}
+			ForegroundInactive={textFaded}
+			ForegroundLink={accent}
+			ForegroundNegative={NegativeRed}
+			ForegroundNeutral={NeutralOrange}
+			ForegroundNormal={text}
+			ForegroundPositive={PositiveGreen}
+			ForegroundVisited={VisitedGray}
 
-		        [Colors:Tooltip]
-		        BackgroundAlternate={TooltipBgAlt}
-		        BackgroundNormal={TooltipBg}
-		        DecorationFocus={AccentBlue}
-		        DecorationHover={HoverBlue}
-		        ForegroundActive={ActiveBlue}
-		        ForegroundInactive={Gray}
-		        ForegroundLink={LinkBlue}
-		        ForegroundNegative={NegativeRed}
-		        ForegroundNeutral={NeutralOrange}
-		        ForegroundNormal={TooltipText}
-		        ForegroundPositive={PositiveGreen}
-		        ForegroundVisited={VisitedGray}
+			[Colors:Window]
+			BackgroundAlternate={bgAlternate}
+			BackgroundNormal={bg}
+			DecorationFocus={accent}
+			DecorationHover={hoverBlue}
+			ForegroundActive={activeBlue}
+			ForegroundInactive={textFaded}
+			ForegroundLink={linkBlue}
+			ForegroundNegative={NegativeRed}
+			ForegroundNeutral={NeutralOrange}
+			ForegroundNormal={text}
+			ForegroundPositive={PositiveGreen}
+			ForegroundVisited={VisitedGray}
 
-		        [Colors:View]
-		        BackgroundAlternate={LightGray}
-		        BackgroundNormal={OffWhite}
-		        DecorationFocus={AccentBlue}
-		        DecorationHover={HoverBlue}
-		        ForegroundActive={AccentBlue}
-		        ForegroundInactive={Gray}
-		        ForegroundLink={AccentBlue}
-		        ForegroundNegative={NegativeRed}
-		        ForegroundNeutral={NeutralOrange}
-		        ForegroundNormal={TextNormal}
-		        ForegroundPositive={PositiveGreen}
-		        ForegroundVisited={VisitedGray}
+			[Colors:Header]
+			BackgroundAlternate={bgAlternate}
+			BackgroundNormal={bg}
+			DecorationFocus={accent}
+			DecorationHover={hoverBlue}
+			ForegroundActive={activeBlue}
+			ForegroundInactive={textFaded}
+			ForegroundLink={linkBlue}
+			ForegroundNegative={NegativeRed}
+			ForegroundNeutral={NeutralOrange}
+			ForegroundNormal={text}
+			ForegroundPositive={PositiveGreen}
+			ForegroundVisited={VisitedGray}
 
-		        [Colors:Window]
-		        BackgroundAlternate=238,238,238
-		        BackgroundNormal={White}
-		        DecorationFocus={AccentBlue}
-		        DecorationHover={HoverBlue}
-		        ForegroundActive={ActiveBlue}
-		        ForegroundInactive={Gray}
-		        ForegroundLink={LinkBlue}
-		        ForegroundNegative={NegativeRed}
-		        ForegroundNeutral={NeutralOrange}
-		        ForegroundNormal={TextNormal}
-		        ForegroundPositive={PositiveGreen}
-		        ForegroundVisited={VisitedGray}
+			[Colors:Header][TextInactive]
+			BackgroundAlternate={bgAlternate}
+			BackgroundNormal={bg}
+			DecorationFocus={accent},150
+			DecorationHover={hoverBlue}
+			ForegroundActive={activeBlue},150
+			ForegroundInactive={textFaded},150
+			ForegroundLink={linkBlue}
+			ForegroundNegative={NegativeRed}
+			ForegroundNeutral={NeutralOrange}
+			ForegroundNormal={text},150
+			ForegroundPositive={PositiveGreen}
+			ForegroundVisited={VisitedGray}
 
-		        [General]
-		        ColorScheme={Scheme.Name}
-		        Name={Scheme.Name}
-		        shadeSortColumn=true
+			[General]
+			ColorScheme={Scheme.Name}
+			Name={Scheme.Name}
+			shadeSortColumn=false
 
-		        [KDE]
-		        contrast=4
+			[KDE]
+			contrast=4
 
-		        [WM]
-		        activeBackground={White}
-		        activeBlend={WmActiveBlend}
-		        activeForeground={WmActiveFg}
-		        inactiveBackground={OffWhite}
-		        inactiveBlend={WmInactiveBlend}
-		        inactiveForeground={Gray}
-		        """;
+			[WM]
+			activeBackground={bg}
+			activeBlend={WmActiveBlend}
+			activeForeground={WmActiveFg}
+			inactiveBackground={bgEdges}
+			inactiveBlend={WmInactiveBlend}
+			inactiveForeground={textFaded}
+			""";
 	}
 }
