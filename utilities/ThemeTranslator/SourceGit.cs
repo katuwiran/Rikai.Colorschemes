@@ -13,6 +13,7 @@ public class SourceGit : ITheme
 
 	public override string ToString()
 	{
+		// todo investigate what Conflict.Mine/TheirsBG actually does
 		return
 			$$"""
 			{
@@ -23,11 +24,14 @@ public class SourceGit : ITheme
 			    "ToolBar": "#{{Scheme.Colors.Background}}",
 			    "Popup": "#{{Scheme.Colors.Background}}",
 			    "Contents": "#{{Scheme.Colors.Background}}",
+			    "HistoryBG": "#{{Scheme.Colors.Background}}",
 
 			    "Badge": "#{{Scheme.Colors.Keyword}}",
 			    "BadgeFG": "#{{Scheme.Colors.Background}}",
 			    "Conflict": "#{{Scheme.Diff.Conflict}}",
 			    "Conflict.Foreground": "#{{Scheme.Colors.Background}}",
+			    "Conflict.MineBG": "#{{Scheme.Diff.Conflict}}",
+			    "Conflict.TheirsBG": "#{{Scheme.Diff.Conflict}}",
 
 			    "Border0": "#{{Scheme.Colors.BackgroundEdges}}",
 			    "Border1": "#{{Scheme.Colors.BackgroundOverlay}}",
@@ -48,7 +52,9 @@ public class SourceGit : ITheme
 			    "Diff.DeletedHighlight": "#{{Scheme.Diff.DeletedHighlight}}",
 
 			    "SystemAccentColor": "#{{Scheme.Colors.Keyword}}",
-			    "Link": "#{{Scheme.Colors.Field}}"
+			    "Link": "#{{Scheme.Colors.Field}}",
+			    "InlineCode": "#{{Scheme.Colors.Background}}",
+			    "InlineCodeFG": "#{{Scheme.Colors.Text}}"
 			  },
 
 			  "GraphPenThickness": 2,
