@@ -6,11 +6,14 @@
     "ToolBar": "#2a2840",
     "Popup": "#2a2840",
     "Contents": "#2a2840",
+    "HistoryBG": "#2a2840",
 
     "Badge": "#ec93c1",
     "BadgeFG": "#2a2840",
     "Conflict": "#848bf4",
     "Conflict.Foreground": "#2a2840",
+    "Conflict.MineBG": "#848bf4",
+    "Conflict.TheirsBG": "#848bf4",
 
     "Border0": "#332e51",
     "Border1": "#3d375f",
@@ -31,7 +34,9 @@
     "Diff.DeletedHighlight": "#B74469",
 
     "SystemAccentColor": "#ec93c1",
-    "Link": "#848bf4"
+    "Link": "#848bf4",
+    "InlineCode": "#2a2840",
+    "InlineCodeFG": "#c0c0ff"
   },
 
   "GraphPenThickness": 2,
