@@ -13,7 +13,8 @@ public class SourceGit : ITheme
 
 	public override string ToString()
 	{
-		// todo investigate what Conflict.Mine/TheirsBG actually does
+		// todo investigate what Conflict.Mine/TheirsBG actually does 
+		// simply following https://github.com/sourcegit-scm/sourcegit-theme/blob/main/themes/Catpuccin_Latte.json
 		return
 			$$"""
 			{
@@ -23,8 +24,9 @@ public class SourceGit : ITheme
 			    "TitleBar": "#{{Scheme.Colors.Background}}",
 			    "ToolBar": "#{{Scheme.Colors.Background}}",
 			    "Popup": "#{{Scheme.Colors.Background}}",
+			    "PopupBorder": "#{{Scheme.Colors.BackgroundEdges}}",
 			    "Contents": "#{{Scheme.Colors.Background}}",
-			    "HistoryBG": "#{{Scheme.Colors.Background}}",
+			    "SubPanel": "#{{Scheme.Colors.BackgroundEdges}}",
 
 			    "Badge": "#{{Scheme.Colors.Keyword}}",
 			    "BadgeFG": "#{{Scheme.Colors.Background}}",
@@ -39,6 +41,7 @@ public class SourceGit : ITheme
 
 			    "FlatButton.Background": "#{{Scheme.Colors.BackgroundEdges}}",
 			    "FlatButton.BackgroundHovered": "#{{Scheme.Ui.HoverBackground}}",
+			    "FlatButton.FloatingBorder": "#{{Scheme.Colors.BackgroundEdges}}",
 
 			    "FG1": "#{{Scheme.Colors.Text}}",
 			    "FG2": "#{{Scheme.Colors.TextFaded}}",
