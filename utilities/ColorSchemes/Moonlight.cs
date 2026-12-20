@@ -15,10 +15,10 @@ public static partial class ColorSchemeFactory
 			TextFaded         = "908caa",
 			Text              = "c0c0ff",
 
-			Class   = "ef5abf",
+			Class   = "f268b7",
 			Keyword = "ec93c1",
-			Method  = "c188ef",
-			Field   = "848bf4",
+			Method  = "bb7cef",
+			Field   = "858bf2",
 			String  = "80b5f7",
 			Numeral = "c8e899",
 			Info    = "fcb986",
