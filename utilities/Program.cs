@@ -24,7 +24,8 @@ public class Program
 			(scheme) => new Alacritty(scheme),
 			(scheme) => new Btop(scheme),
 			(scheme) => new SourceGit(scheme),
-			(scheme) => new Noctalia(scheme)
+			(scheme) => new Noctalia(scheme),
+			(scheme) => new Zed(scheme),
 		};
 
 		// create a list that holds all theme settings generator later
